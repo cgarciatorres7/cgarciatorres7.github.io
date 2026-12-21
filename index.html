@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camilo Garcia · ML Engineer, LLMs and AI safety</title>
+  <meta name="description" content="Camilo Garcia is an ML engineer and Georgia Tech M.S. CS student working on LLM post-training, evaluation and serving, with a focus on AI safety.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FCFCFA;
+      --ink: #18202C;
+      --slate: #586272;
+      --rule: #D9DEE4;
+      --chosen: #17694F;
+      --chosen-tint: #E8F2EE;
+      --measure: 68ch;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Schibsted Grotesk", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--chosen);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--chosen); }
+    a:focus-visible, .button:focus-visible {
+      outline: 3px solid var(--chosen);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Top bar */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      font-size: 0.9375rem;
+    }
+    .top nav { display: flex; gap: 1.5rem; }
+    .top nav a { text-decoration: none; color: var(--slate); }
+    .top nav a:hover { color: var(--ink); }
+    .top .name-small { font-weight: 700; text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 4.5rem 0 5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.5rem;
+    }
+    .hero .lede {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      margin: 0 0 1rem;
+      max-width: 34ch;
+    }
+    .hero .sub {
+      color: var(--slate);
+      margin: 0 0 2rem;
+      max-width: 44ch;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+    .button {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      border-radius: 3px;
+    }
+    .button:hover { background: var(--chosen); color: var(--paper); }
+
+    /* Preference pair */
+    .pair { margin: 0; }
+    .turn {
+      padding: 1.1rem 1.25rem;
+      border-left: 4px solid var(--rule);
+    }
+    .turn + .turn { margin-top: 0.75rem; }
+    .turn .who {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 0.25rem;
+    }
+    .turn p { margin: 0; font-size: 1.125rem; line-height: 1.45; }
+    .turn.prompt { border-left-color: var(--ink); }
+    .turn.rejected { color: var(--slate); }
+    .turn.rejected p {
+      text-decoration: line-through;
+      text-decoration-color: rgba(88, 98, 114, 0.6);
+    }
+    .turn.chosen {
+      background: var(--chosen-tint);
+      border-left-color: var(--chosen);
+    }
+    .turn.chosen .who { color: var(--chosen); }
+    .pair figcaption {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: var(--slate);
+      max-width: 48ch;
+    }
+
+    /* Sections */
+    section {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    section > h2 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0.2rem 0 0;
+      letter-spacing: -0.01em;
+    }
+    .body { max-width: var(--measure); }
+    .body > p:first-child { margin-top: 0; }
+
+    .focus-list { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+    .focus-list li { padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+    .focus-list li:last-child { border-bottom: 1px solid var(--rule); }
+    .focus-list strong { font-weight: 700; }
+
+    /* Projects */
+    .project + .project {
+      margin-top: 2.75rem;
+      padding-top: 2.75rem;
+      border-top: 1px solid var(--rule);
+    }
+    .project h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.35rem;
+    }
+    .project .context { color: var(--slate); margin: 0 0 0.9rem; font-size: 0.9375rem; }
+    .project p { margin: 0 0 0.9rem; }
+    .project .result {
+      font-weight: 500;
+      border-left: 3px solid var(--chosen);
+      padding-left: 0.9rem;
+    }
+    .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .stack li {
+      font-size: 0.8125rem;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 0.15rem 0.5rem;
+      color: var(--slate);
+    }
+
+    /* Experience */
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .timeline li:last-child { border-bottom: 1px solid var(--rule); }
+    .timeline time { color: var(--slate); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+    .timeline .role { font-weight: 700; display: block; }
+    .timeline .org { color: var(--slate); }
+    .timeline p { margin: 0.35rem 0 0; }
+
+    .skills dt { font-weight: 700; margin-top: 1rem; }
+    .skills dt:first-child { margin-top: 0; }
+    .skills dd { margin: 0.2rem 0 0; color: var(--ink); }
+
+    /* Contact */
+    .contact { border-bottom: 0; }
+    .contact .big {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin: 0 0 1.5rem;
+      max-width: 26ch;
+    }
+    .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--slate);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; padding: 2.5rem 0 3.5rem; }
+      section { grid-template-columns: 1fr; gap: 1rem; padding: 3rem 0; }
+      .top nav { gap: 1rem; }
+    }
+    @media (max-width: 520px) {
+      .top nav a.optional { display: none; }
+      .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
+      .turn p { font-size: 1.0625rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="name-small" href="#">Camilo Garcia</a>
+      <nav aria-label="Sections">
+        <a href="CV_CamiloGarcia.pdf">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Camilo Garcia</h1>
+          <p class="lede">ML engineer working on how large language models are post-trained, evaluated and served, with a focus on AI safety.</p>
+          <p class="sub">M.S. Computer Science (AI) at Georgia Tech. Five years building machine learning systems at Mercado Libre, BCG X and Big Bang Data.</p>
+          <div class="actions">
+            <a class="button" href="CV_CamiloGarcia.pdf">Download CV (PDF)</a>
+          </div>
+        </div>
+
+      </div>
+
+      <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <div class="body">
+          <p class="big">I’m happy to talk about LLM post-training, evaluation and AI safety work.</p>
+          <ul class="links">
+            <li><a href="mailto:camilogarciator@gmail.com">camilogarciator@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/camilogarciat">LinkedIn</a></li>
+            <li><a href="CV_CamiloGarcia.pdf">CV (PDF)</a></li>
+            <!-- <li><a href="https://github.com/YOUR-USERNAME">GitHub</a></li> -->
+            <!-- <li><a href="https://huggingface.co/YOUR-USERNAME">Hugging Face</a></li> -->
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>Atlanta, Georgia</footer>
+  </div>
+</body>
+</html>
