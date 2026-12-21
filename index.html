@@ -40,7 +40,7 @@
       text-underline-offset: 3px;
     }
     a:hover { color: var(--chosen); }
-    a:focus-visible, .button:focus-visible {
+    a:focus-visible {
       outline: 3px solid var(--chosen);
       outline-offset: 3px;
       border-radius: 2px;
@@ -89,7 +89,7 @@
     }
     .hero .sub {
       color: var(--slate);
-      margin: 0 0 2rem;
+      margin: 0;
       max-width: 44ch;
     }
     .hero .photo {
@@ -98,17 +98,6 @@
       height: auto;
       border-radius: 3px;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
-    .button {
-      display: inline-block;
-      background: var(--ink);
-      color: var(--paper);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 0.75rem 1.25rem;
-      border-radius: 3px;
-    }
-    .button:hover { background: var(--chosen); color: var(--paper); }
 
     /* Preference pair */
     .pair { margin: 0; }
@@ -223,7 +212,9 @@
       margin: 0 0 1.5rem;
       max-width: 26ch;
     }
-    .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+    .links { list-style: none; padding: 0; margin: 0; }
+    .links li { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding: 0.4rem 0; }
+    .links .label { color: var(--slate); }
 
     footer {
       padding: 2rem 0 3rem;
@@ -241,6 +232,7 @@
       .top nav a.optional { display: none; }
       .timeline li { grid-template-columns: 1fr; gap: 0.25rem; }
       .turn p { font-size: 1.0625rem; }
+      .links li { grid-template-columns: 1fr; gap: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
@@ -263,9 +255,6 @@
           <h1>Camilo Garcia</h1>
           <p class="lede">ML engineer working on how large language models are post-trained, evaluated and served, with a focus on AI safety.</p>
           <p class="sub">M.S. Computer Science (AI) at Georgia Tech. Five years building machine learning systems at Mercado Libre, BCG X and Big Bang Data.</p>
-          <div class="actions">
-            <a class="button" href="CV_CamiloGarcia.pdf">Download CV (PDF)</a>
-          </div>
         </div>
         <img class="photo" src="personal_image.jpeg" alt="Portrait of Camilo Garcia" width="1000" height="1000">
       </div>
@@ -275,10 +264,10 @@
         <div class="body">
           <p class="big">I’m happy to talk about LLM post-training, evaluation and AI safety work.</p>
           <ul class="links">
-            <li><a href="mailto:camilogarciator@gmail.com">camilogarciator@gmail.com</a></li>
-            <li><a href="mailto:ctorres48@gatech.edu">ctorres48@gatech.edu</a></li>
-            <li><a href="https://www.linkedin.com/in/camilogarciat">LinkedIn</a></li>
-            <li><a href="CV_CamiloGarcia.pdf">CV (PDF)</a></li>
+            <li><span class="label">Personal email:</span> <span><a href="mailto:camilogarciator@gmail.com">camilogarciator@gmail.com</a></span></li>
+            <li><span class="label">University email:</span> <span><a href="mailto:ctorres48@gatech.edu">ctorres48@gatech.edu</a></span></li>
+            <li><span class="label">LinkedIn:</span> <span><a href="https://www.linkedin.com/in/camilogarciat">linkedin.com/in/camilogarciat</a></span></li>
+            <li><span class="label">CV:</span> <span><a href="CV_CamiloGarcia.pdf">CV_CamiloGarcia.pdf</a></span></li>
             <!-- <li><a href="https://github.com/YOUR-USERNAME">GitHub</a></li> -->
             <!-- <li><a href="https://huggingface.co/YOUR-USERNAME">Hugging Face</a></li> -->
           </ul>
