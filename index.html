@@ -68,7 +68,7 @@
     /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 340px;
       gap: 4rem;
       align-items: center;
       padding: 4.5rem 0 5rem;
@@ -91,6 +91,12 @@
       color: var(--slate);
       margin: 0 0 2rem;
       max-width: 44ch;
+    }
+    .hero .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
     }
     .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
     .button {
@@ -227,6 +233,7 @@
 
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; gap: 3rem; padding: 2.5rem 0 3.5rem; }
+      .hero .photo { max-width: 340px; }
       section { grid-template-columns: 1fr; gap: 1rem; padding: 3rem 0; }
       .top nav { gap: 1rem; }
     }
@@ -260,7 +267,7 @@
             <a class="button" href="CV_CamiloGarcia.pdf">Download CV (PDF)</a>
           </div>
         </div>
-
+        <img class="photo" src="personal_image.jpeg" alt="Portrait of Camilo Garcia" width="1000" height="1000">
       </div>
 
       <section id="contact" class="contact">
